@@ -18,7 +18,7 @@ LiveBroadcast.configure(with: configurations)
 
 ## Configure UI SDK
 
-To configure API SDK you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file.
+To configure UI SDK you need to add the following code in `didFinishLaunchingWithOptions` function of your project's `AppDelegate.swift` file.
 
 ```swift
 LiveBroadcastUI.configure()
