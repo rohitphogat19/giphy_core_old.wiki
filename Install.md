@@ -42,3 +42,11 @@ Now install the pods using the command:
 ```
 pod install --repo-update --verbose
 ```
+
+### Step 3: Use SDK in Project
+
+Now use all classes and methods with the import statement.
+
+```swift
+import LiveBroadcast
+```
