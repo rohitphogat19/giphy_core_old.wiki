@@ -46,8 +46,8 @@ LiveBroadcast.login(userId: "userId", accessToken: "accessToken", completion: {(
 
 **Completion Handler**
 
-- `user` 'LBUser' object for successful login else nil
-- 'error' 'LBApiError' object for failed login else nil
+- `user` `LBUser` object for successful login else nil
+- `error` `LBApiError` object for failed login else nil
 
 
 ### Authentication with Email and Password
@@ -89,5 +89,5 @@ LiveBroadcast.login(with: email, password: password, completion: {(user,error) i
 
 **Completion Handler**
 
-- `user` 'LBUser' object for successful login else nil
-- 'error' 'LBApiError' object for failed login else nil
+- `user` `LBUser` object for successful login else nil
+- `error` `LBApiError` object for failed login else nil
