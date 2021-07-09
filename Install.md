@@ -4,9 +4,9 @@
 To initialise SDK you need to pass the Public Key of your application, which you will get from the [Channelize.io](https://channelize.io/) dashboard under My Account > Application Settings for the respective application.
 
 
-### Step 2: Install `LiveBroadcast` SDK
+### Step 2: Install SDK
 
-You can install `LiveBroadcast` SDK through CocoaPods and manually.
+You can install `LiveBroadcast` SDK through CocoaPods.
 
 #### With CocoaPods
 
