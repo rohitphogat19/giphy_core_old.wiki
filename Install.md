@@ -1,10 +1,8 @@
 ## Install `LiveBroadcast` SDK
 
-### Step 1: Create Application on Channelize
+### Step 1: Create an application on Channelize.io
+To initialise SDK you need to pass the Public Key of your application, which you will get from the [Channelize.io](https://channelize.io/) dashboard under My Account > Application Settings for the respective application.
 
-Please refer this link to create an Application on Channelize
-
-[https://blog.channelize.io/how-to-sell-live-on-shopify-a-step-by-step-tutorial](https://blog.channelize.io/how-to-sell-live-on-shopify-a-step-by-step-tutorial)
 
 ### Step 2: Install `LiveBroadcast` SDK
 
