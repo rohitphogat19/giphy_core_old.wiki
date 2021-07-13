@@ -171,5 +171,89 @@ func didBroadcastProductFeaturedUnfeatured(update: LBProductsFeaturedUnfeaturedD
 | updateType | `LBProductsFeaturedUpdateType?` | Type of update. Possible values are `.featured` and `.unFeatured`. `.featured` is when products are spotlighted. `.unFeatured` when products are removed from spotlight. |
 
 
+### Example
+```swift
+
+import UIKit
+import LiveBroadcast
+import LiveBroadcastUI
+
+class BroadcastsListViewController: UIViewController, LBRealTimeEventsDelegate {
+
+    private var uniqueIdentifier = UUID()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        // Do your UI Stuff
+        
+        // Add Delegate
+        LBRealTimeEventsHandler.instance.addDelegate(identifier: self.uniqueIdentifier, delegate: self)
+        
+        // Load Live Broadcasts
+        self.loadBroadcasts()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if self.isMovingFromParent {
+            LBRealTimeEventsHandler.instance.removeDelegate(identifier: self.uniqueIdentifier)
+        }
+    }
+
+    private func loadBroadcasts() {
+        var queryBuilder = LBBroadCastsListQueryBuilder()
+        queryBuilder.limit = 30
+        queryBuilder.skip = 0
+        queryBuilder.status = .live
+        queryBuilder.sort = .ASC
+        
+        LiveBroadcast.getBroadcasts(queryBuilder: queryBuilder, completion: {[weak self](broadcasts,error) in
+            guard error == nil else {
+                print(error?.errorMessage ?? "")
+                print(error?.errorCode ?? "")
+                print(error?.statusCode ?? 500)
+                return
+            }
+            
+            let allBroadcasts = broadcasts ?? []
+            allBroadcasts.forEach({
+                LBRealTimeEventsHandler.instance.startObservingBroadcast(broadcast: $0)
+            })
+            // Update your Screens
+        })
+    }
+
+    // MARK: - Delegates Functions
+    func didBroadcastCompleted(update: LBBroadcastCompletedUpdate) {
+        // Called when Broadcast is completed
+    }
+
+    func didBroadcastStarted(update: LBBroadcastLiveUpdate) {
+        // Called when Broadcast is Started
+    }
+
+    func didWatchersCountUpdated(update: LBWatchersUpdateData) {
+        // Called when Watchers Number is updated
+    }
+
+    func didNewReactionAddedToBroadcast(update: LBReactionData) {
+        // Called when a new reaction is added
+    }
+
+    func didRecievedNewMessageInBroadcast(update: LBBroadcastNewMessageData) {
+        // Called When a new Message is recevied in chat
+    }
+
+    func didMessageDeletedFromBroadcast(update: LBBroadcastMessagesDeletedData) {
+        // Called when a message is deleted from chat
+    }
+
+    func didBroadcastProductFeaturedUnfeatured(update: LBProductsFeaturedUnfeaturedData) {
+        // Called when a product is spotlighted or removed from spotlight.
+    }
+
+}
+```
 
 
