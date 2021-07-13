@@ -64,3 +64,107 @@ func didBroadcastCompleted(update: LBBroadcastCompletedUpdate)
 | newStatus | `LBBroadcastStatus?` | Updated Broadcast Status |
 | broadcastActualEndTime | `Date?` | Actual Broadcast End Time. It is the time at which the Host ended the broadcast |
 | totalDuration | `Int?` | Total Durations in Seconds for completed broadcast. This value will be nil if newStatus is live. |
+
+
+#### 3. Watchers Count Updated
+
+This event is called when a user start watching a broadcast or stop watching broadcast.
+
+**Function**
+
+```swift
+func didWatchersCountUpdated(update: LBWatchersUpdateData)
+```
+
+**LBWatchersUpdateData** Properties
+
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| broadcastId | `String?` | Broadcast Id in which watchers are updated |
+| broadcastTitle | `String?` | Broadcast Title |
+| newWatchersCount | `Int?` | New Watchers Count |
+| userId | `String?` | Id of the user who either start watching or Stop Watching Broadcast |
+| userDisplayName | `String?` | Display Name of user who either start watching or Stop Watching Broadcast |
+| updateType | `LBWatchersUpdateType?` | Type of update. Possible values are `.stopWatching` and `.startWatching` |
+
+
+#### 4. New Reaction is Added to the Broadcast
+
+This event is called when any audience send a reaction.
+
+**Function**
+```swift
+func didNewReactionAddedToBroadcast(update: LBReactionData)
+```
+
+**LBReactionData** Properties
+
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| broadcastId | `String?` | Broadcast Id in which watchers are updated |
+| broadcastTitle | `String?` | Broadcast Title |
+| newReactionsCountInfo | `[String:Int]?` | New Reactions count info. For e.g ["heart": 20, "like": 60, "disLike": 5] |
+| reactionTime | `Date?` | Time at which reaction is added |
+| reactionId | `String?` | Unique reaction id |
+| reactionType | `String?` | Reaction type. For e.g "heart", "like", etc. |
+| userId | `String?` | Id of the user who send reaction |
+| userDisplayName | `String?` | Display name of user who send reaction |
+
+
+#### 5. New Chat Message
+
+This event is called when a new message is added to chat by any user
+
+**Function**
+
+```swift
+func didRecievedNewMessageInBroadcast(update: LBBroadcastNewMessageData)
+```
+
+**LBBroadcastNewMessageData** Properties
+
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| message | `LBMessage?` | Added Message. Please compare Message conversation id with broadcast conversation id to update correct screen. |
+| timeStamp | `Date?` | Time of the event |
+
+
+#### 6. Message Deleted from Broadcast
+
+This event is called when Broadcast moderator deleted a message from chat.
+
+**Function**
+```swift
+func didMessageDeletedFromBroadcast(update: LBBroadcastMessagesDeletedData)
+```
+
+**LBBroadcastMessagesDeletedData** Properties
+
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| deletedMessages | `[LBMessage]?` | Deleted Messages array. Please compare Message conversation id with broadcast conversation id to update correct screen. |
+| timeStamp | `Date?` | Time of the event |
+
+
+#### 6. Product Spotlight
+
+This event is called when the host spotlight a product or remove a product from spotlight.
+
+**Function**
+```swift
+func didBroadcastProductFeaturedUnfeatured(update: LBProductsFeaturedUnfeaturedData)
+```
+
+**LBProductsFeaturedUnfeaturedData** Properties
+
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| timeStamp | `Date?` | Time at which event happen |
+| broadcastId | `String?` | Broadcast Id in which update happened |
+| broadcastTitle | `String?` | Broadcast Title |
+| productIds | `[String]` | Product Ids array for which update happened |
+| updateType | `LBProductsFeaturedUpdateType?` | Type of update. Possible values are `.featured` and `.unFeatured`. `.featured` is when products are spotlighted. `.unFeatured` when products are removed from spotlight. |
+
+
+
+
