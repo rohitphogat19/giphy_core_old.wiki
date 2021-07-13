@@ -2,7 +2,7 @@ LiveBroadcast SDK provides a simple way to notify client applications for real-t
 
 To receive events happening for broadcasts from Channelize.io server confirm your class with `LBRealTimeEventsDelegate` protocol and register your class to this protocol with a unique ID.
 
-To register your class, implement below example
+#### Step 1. Register your class. implement below example
 
 ```swift
 class BroadcastsListsViewController: UIViewController, LBRealTimeEventsDelegate {
@@ -11,6 +11,11 @@ class BroadcastsListsViewController: UIViewController, LBRealTimeEventsDelegate 
         LBRealTimeEventsHandler.instance.addDelegate(identifier: self.uniqueIdentifier, delegate: self)
     }
 }
+```
+
+#### Step 2. Add broadcast to Observe
+```swift
+LBRealTimeEventsHandler.instance.startObservingBroadcast(broadcast: self.broadcast)
 ```
 
 ### Real Time Events CallBack Functions
