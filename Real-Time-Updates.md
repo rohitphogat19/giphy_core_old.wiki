@@ -217,9 +217,12 @@ class BroadcastsListViewController: UIViewController, LBRealTimeEventsDelegate {
             }
             
             let allBroadcasts = broadcasts ?? []
+            
+            // Start Observing broadcasts Events
             allBroadcasts.forEach({
                 LBRealTimeEventsHandler.instance.startObservingBroadcast(broadcast: $0)
             })
+
             // Update your Screens
         })
     }
